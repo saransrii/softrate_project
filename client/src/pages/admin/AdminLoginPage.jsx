@@ -27,7 +27,17 @@ export default function AdminLoginPage() {
       addToast('Welcome back to Softrate CMS', 'success');
       navigate('/admin');
     } catch (err) {
-      setError(err.response?.data?.message || 'Invalid credentials. Please try again.');
+      const status = err.response?.status;
+      const serverMsg = err.response?.data?.message;
+      if (!err.response || status >= 500 || status === 404 || status === 405 || !serverMsg) {
+        setError(
+          err.message && !err.response
+            ? err.message
+            : 'Cannot connect to the backend API. Ensure your Express server & MongoDB are running and VITE_API_BASE_URL is set.'
+        );
+      } else {
+        setError(serverMsg);
+      }
     } finally {
       setSubmitting(false);
     }

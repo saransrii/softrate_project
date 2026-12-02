@@ -39,6 +39,9 @@ export function AuthProvider({ children }) {
 
   async function login(email, password) {
     const data = await authApi.login({ email, password });
+    if (!data?.accessToken || !data?.user) {
+      throw new Error('Backend API not connected. Please set VITE_API_BASE_URL to your live server URL.');
+    }
     setAccessToken(data.accessToken);
     setUser(data.user);
     return data.user;

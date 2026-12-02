@@ -24,10 +24,18 @@ function signRefreshToken(user) {
 }
 
 function getRefreshCookieOptions() {
+  const isProd = env.nodeEnv === 'production' || Boolean(process.env.VERCEL);
+  const isExplicitRemoteClient =
+    isProd &&
+    env.clientUrl &&
+    !env.clientUrl.includes('localhost') &&
+    env.siteUrl &&
+    !env.clientUrl.startsWith(env.siteUrl);
+
   return {
     httpOnly: true,
-    secure: env.nodeEnv === 'production',
-    sameSite: env.nodeEnv === 'production' ? 'strict' : 'lax',
+    secure: isProd,
+    sameSite: isExplicitRemoteClient ? 'none' : 'lax',
     maxAge: 7 * 24 * 60 * 60 * 1000,
     path: '/api/v1/auth'
   };
@@ -110,11 +118,12 @@ const refresh = asyncHandler(async (req, res) => {
 });
 
 const logout = asyncHandler(async (_req, res) => {
+  const opts = getRefreshCookieOptions();
   res.clearCookie(REFRESH_COOKIE_NAME, {
-    httpOnly: true,
-    secure: env.nodeEnv === 'production',
-    sameSite: env.nodeEnv === 'production' ? 'strict' : 'lax',
-    path: '/api/v1/auth'
+    httpOnly: opts.httpOnly,
+    secure: opts.secure,
+    sameSite: opts.sameSite,
+    path: opts.path
   });
   res.status(200).json({ success: true, message: 'Logged out successfully.' });
 });

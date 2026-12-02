@@ -16,12 +16,13 @@ async function seedDatabase({ disconnectOnEnd = true } = {}) {
   }
 
   // 1. Admin user
-  const passwordHash = await bcrypt.hash(env.adminPassword, 12);
-  let adminUser = await User.findOne({ email: env.adminEmail });
+  const normalizedAdminEmail = String(env.adminEmail).toLowerCase().trim();
+  const passwordHash = await bcrypt.hash(String(env.adminPassword), 12);
+  let adminUser = await User.findOne({ email: normalizedAdminEmail });
   if (!adminUser) {
     adminUser = await User.create({
       name: 'Softrate Admin',
-      email: env.adminEmail,
+      email: normalizedAdminEmail,
       passwordHash,
       role: USER_ROLES.ADMIN
     });

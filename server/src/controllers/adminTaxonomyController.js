@@ -184,10 +184,13 @@ const uploadMedia = asyncHandler(async (req, res) => {
     throw new ApiError(400, 'Image file is required.');
   }
 
-  const fileUrl = `/uploads/${req.file.filename}`;
+  const fileUrl = req.file.buffer
+    ? `data:${req.file.mimetype};base64,${req.file.buffer.toString('base64')}`
+    : `/uploads/${req.file.filename}`;
+
   const media = await Media.create({
     url: fileUrl,
-    filename: req.file.filename,
+    filename: req.file.filename || `${Date.now()}-${req.file.originalname}`,
     originalName: req.file.originalname,
     mimeType: req.file.mimetype,
     sizeBytes: req.file.size,

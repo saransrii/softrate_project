@@ -25,7 +25,12 @@ app.use(
 
 app.use(
   cors({
-    origin: env.clientUrl,
+    origin: (origin, callback) => {
+      if (!origin || origin === env.clientUrl || process.env.VERCEL) {
+        return callback(null, true);
+      }
+      return callback(new Error('Not allowed by CORS'));
+    },
     credentials: true
   })
 );
@@ -34,8 +39,10 @@ app.use(express.json({ limit: '2mb' }));
 app.use(express.urlencoded({ extended: true, limit: '2mb' }));
 app.use(cookieParser());
 
-// Serve uploaded images
-app.use('/uploads', express.static(UPLOADS_DIR));
+// Serve uploaded images when running on disk storage
+if (!process.env.VERCEL) {
+  app.use('/uploads', express.static(UPLOADS_DIR));
+}
 
 // Health check
 app.get('/api/v1/health', (_req, res) => {
