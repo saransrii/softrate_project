@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <rect width="1200" height="675" fill="#130F26"/>
+  <circle cx="920" cy="210" r="280" fill="#7C3AED" fill-opacity="0.28"/>
+  <circle cx="290" cy="500" r="220" fill="#EC4899" fill-opacity="0.15"/>
+  <g stroke="#8B5CF6" stroke-opacity="0.45" stroke-width="2">
+    <line x1="250" y1="210" x2="600" y2="338"/>
+    <line x1="250" y1="465" x2="600" y2="338"/>
+    <line x1="600" y1="338" x2="940" y2="210"/>
+    <line x1="600" y1="338" x2="940" y2="465"/>
+    <line x1="600" y1="150" x2="600" y2="525"/>
+  </g>
+  <circle cx="250" cy="210" r="34" fill="#1E1B4B" stroke="#A78BFA" stroke-width="3"/>
+  <circle cx="250" cy="465" r="34" fill="#1E1B4B" stroke="#A78BFA" stroke-width="3"/>
+  <circle cx="600" cy="338" r="64" fill="#4C1D95" stroke="#C4B5FD" stroke-width="4"/>
+  <circle cx="600" cy="150" r="24" fill="#1E1B4B" stroke="#F472B6" stroke-width="3"/>
+  <circle cx="600" cy="525" r="24" fill="#1E1B4B" stroke="#38BDF8" stroke-width="3"/>
+  <circle cx="940" cy="210" r="34" fill="#1E1B4B" stroke="#A78BFA" stroke-width="3"/>
+  <circle cx="940" cy="465" r="34" fill="#1E1B4B" stroke="#A78BFA" stroke-width="3"/>
+</svg>
